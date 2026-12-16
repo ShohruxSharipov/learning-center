@@ -6,6 +6,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.jdbc.datasource.init.DataSourceInitializer;
 import org.springframework.web.multipart.MultipartResolver;
 import org.springframework.web.multipart.support.StandardServletMultipartResolver;
 import org.springframework.web.servlet.LocaleResolver;
@@ -19,6 +22,7 @@ import org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring6.view.ThymeleafViewResolver;
 import org.thymeleaf.templatemode.TemplateMode;
 
+import javax.sql.DataSource;
 import java.util.Locale;
 
 @Configuration
@@ -96,4 +100,25 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
     public MultipartResolver multipartResolver() {
         return new StandardServletMultipartResolver();
     }
+
+    @Bean
+    public DataSource getDatasource() {
+        DriverManagerDataSource source = new DriverManagerDataSource();
+        source.setDriverClassName("org.postgresql.Driver");
+        source.setUrl("jdbc:postgresql://localhost:5432/postgres");
+        source.setUsername("postgres");
+        source.setPassword("123");
+        return source;
+    }
+
+
+
+    @Bean
+    public JdbcTemplate getTemplate() {
+        JdbcTemplate jdbcTemplate = new JdbcTemplate();
+        jdbcTemplate.setDataSource(getDatasource());
+        return jdbcTemplate;
+    }
+
+
 }

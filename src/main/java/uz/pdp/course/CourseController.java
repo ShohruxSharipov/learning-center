@@ -12,4 +12,5 @@ public class CourseController {
     public String list() {
         return "course/list";
     }
+
 }

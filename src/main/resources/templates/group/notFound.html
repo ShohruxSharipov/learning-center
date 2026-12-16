@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Topilmadi</title>
+</head>
+<body>
+<a th:href="@{/home}">Bosh sahifa</a>
+
+<h1>Guruh topilmadi</h1>
+
+<p th:text="${message}">Message</p>
+<p>Manzil: <code th:text="${path}">/groups/100</code></p>
+
+<a th:href="@{/groups}">Guruhlar ro'yxati</a>
+</body>
+</html>
