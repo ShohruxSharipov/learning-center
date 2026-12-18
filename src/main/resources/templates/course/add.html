@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{course.addTitle}">New course</title>
+</head>
+<body>
+<p><a th:href="@{/home}" th:text="#{app.home}">Home</a></p>
+
+<h1 th:text="#{course.addTitle}">New course</h1>
+
+<form th:action="@{/courses/add}" th:object="${course}" method="post" enctype="multipart/form-data">
+    <p>
+        <label th:text="#{course.name}"></label>
+        <input th:field="*{name}" required>
+    </p>
+    <p>
+        <label th:text="#{course.level}"></label>
+        <select th:field="*{level}">
+            <option value="BEGINNER" th:text="#{course.BEGINNER}"></option>
+            <option value="INTERMEDIATE" th:text="#{course.INTERMEDIATE}"></option>
+            <option value="ADVANCED" th:text="#{course.ADVANCED}"></option>
+        </select>
+    </p>
+    <p>
+        <label th:text="#{course.price}"></label>
+        <input type="number" th:field="*{price}" required>
+    </p>
+    <p>
+        <label th:text="#{course.duration}"></label>
+        <input type="number" th:field="*{durationMonths}" required>
+    </p>
+    <p>
+        <label th:text="#{course.image}"></label>
+        <input type="file" name="file" accept="image/*">
+    </p>
+    <button th:text="#{course.save}">Save</button>
+</form>
+
+<a th:href="@{/courses}" th:text="#{app.back}">Back</a>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{course.notFound}">Not found</title>
+</head>
+<body>
+<h1 th:text="#{course.notFound}">Not found</h1>
+<p th:text="${message}"></p>
+<p th:text="${path}"></p>
+<a th:href="@{/courses}" th:text="#{app.back}">Back</a>
+</body>
+</html>
