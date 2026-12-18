@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Not Found</title>
+    <link rel="stylesheet" th:href="@{/students.css}">
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="card">
+        <h1 class="page-title">404 — Student Not Found</h1>
+        <p th:text="${errorMessage}">Student not found</p>
+        <a class="btn btn-primary" th:href="@{/students}">← Back to students</a>
+    </div>
+</div>
+</body>
+</html>
