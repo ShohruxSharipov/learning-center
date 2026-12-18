@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 1.25rem;
+            font-size: 1.25rem;
+            color: #333;
+        }
+
+        .receipt-image {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1.25rem;
+            display: block;
+            object-fit: cover;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #f0f2f5;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .receipt-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 0.65rem 0.9rem;
+            border-radius: 5px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .btn-view {
+            background-color: #ffffff;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .btn-view:hover {
+            background-color: #eff6ff;
+        }
+
+        .btn-download {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: 1px solid #2563eb;
+        }
+
+        .btn-download:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1 th:text="'Tolovlar: #' + ${payment.id}"></h1>
+    <img class="receipt-image" th:src="@{/templates/payment/img/screenshot.png}" src="/templates/payment/img/screenshot.png" alt="Payment receipt">
+    <ul>
+        <li th:text="'Talaba: ' + ${payment.studentName}"></li>
+        <li th:text="'Summa (som): ' + ${payment.amount}"></li>
+        <li th:text="'Turi: ' + ${payment.type}"></li>
+        <li th:text="'Sana: ' + ${payment.date}"></li>
+    </ul>
+
+    <div class="receipt-actions">
+        <a class="btn btn-view"
+           th:href="@{/payments/{id}/receipt/view(id=${payment.id})}"
+           href="/payments/1/receipt/view"
+           target="_blank"
+           rel="noopener noreferrer">View</a>
+
+        <a class="btn btn-download"
+           th:href="@{/payments/{id}/receipt/download(id=${payment.id})}"
+           href="/payments/1/receipt/download"
+           download>Download Receipt</a>
+    </div>
+</div>
+</body>
+</html>

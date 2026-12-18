@@ -14,6 +14,7 @@ import org.springframework.web.multipart.support.StandardServletMultipartResolve
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.CookieLocaleResolver;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
@@ -107,11 +108,16 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
         source.setDriverClassName("org.postgresql.Driver");
         source.setUrl("jdbc:postgresql://localhost:5432/postgres");
         source.setUsername("postgres");
-        source.setPassword("123");
+        source.setPassword("4320");
         return source;
     }
-
-
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/**")
+                .addResourceLocations("classpath:/static/");
+        registry.addResourceHandler("/upload/**")
+                    .addResourceLocations("file:///C:/Users/parij/Desktop/modul-3/modul_4/learning-center/upload/");
+    }
 
     @Bean
     public JdbcTemplate getTemplate() {
@@ -119,6 +125,4 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
         jdbcTemplate.setDataSource(getDatasource());
         return jdbcTemplate;
     }
-
-
 }

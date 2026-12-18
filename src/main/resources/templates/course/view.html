@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${course.name}">Course</title>
+</head>
+<body th:object="${course}">
+<p><a th:href="@{/home}" th:text="#{app.home}">Home</a></p>
+
+<h1 th:text="*{name}"></h1>
+
+<p th:if="*{image != null}">
+    <img th:src="@{/courses/image/{name}(name=*{image})}" width="200">
+</p>
+
+<ul>
+    <li>ID: <span th:text="*{id}"></span></li>
+    <li>
+        <span th:text="#{course.level}"></span>:
+        <span th:switch="*{level}">
+            <span th:case="'BEGINNER'" th:text="#{course.BEGINNER}"></span>
+            <span th:case="'INTERMEDIATE'" th:text="#{course.INTERMEDIATE}"></span>
+            <span th:case="'ADVANCED'" th:text="#{course.ADVANCED}"></span>
+        </span>
+    </li>
+    <li>
+        <span th:text="#{course.price}"></span>:
+        <span th:text="${#numbers.formatDecimal(course.price, 0, 'WHITESPACE', 0, 'POINT')}"></span>
+    </li>
+    <li>
+        <span th:text="#{course.duration}"></span>:
+        <span th:text="*{durationMonths}"></span>
+    </li>
+</ul>
+
+<a th:href="@{/courses}" th:text="#{app.back}">Back</a>
+</body>
+</html>
