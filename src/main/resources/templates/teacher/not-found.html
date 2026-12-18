@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{teacher.notfound.title}">Not found</title>
+</head>
+<body>
+
+<h1 th:text="#{teacher.notfound.title}">Teacher not found</h1>
+
+<p th:text="#{teacher.error.notfound(${id})}"></p>
+<p th:text="#{teacher.notfound.path} + ': ' + ${path}"></p>
+
+<a th:href="@{/teachers}" th:text="#{app.back}">Back</a>
+
+</body>
+</html>

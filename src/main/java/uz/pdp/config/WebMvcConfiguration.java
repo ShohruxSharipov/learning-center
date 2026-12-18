@@ -107,7 +107,7 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
         source.setDriverClassName("org.postgresql.Driver");
         source.setUrl("jdbc:postgresql://localhost:5432/postgres");
         source.setUsername("postgres");
-        source.setPassword("$Rodopi22311#");
+        source.setPassword("123");
         return source;
     }
 
