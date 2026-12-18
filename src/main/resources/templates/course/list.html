@@ -1,13 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title th:text="#{course.title}">Courses</title>
 </head>
 <body>
-<a th:href="@{/home}" th:text="#{app.home}">Home</a>
+<p><a th:href="@{/home}" th:text="#{app.home}">Home</a></p>
 
 <h1 th:text="#{course.title}">Courses</h1>
 
+<form method="get" th:action="@{/courses}">
+    <input name="search" th:value="${search}" th:placeholder="#{course.search}">
+    <input name="maxPrice" type="number" th:value="${maxPrice}" th:placeholder="#{course.maxPrice}">
+    <button th:text="#{course.search}">Search</button>
+</form>
+
+<p><a th:href="@{/courses/add}" th:text="#{course.add}">Add</a></p>
+
+<p th:if="${#lists.isEmpty(courses)}"><b th:text="#{course.empty}">No courses found</b></p>
+
+<table border="1" th:unless="${#lists.isEmpty(courses)}">
+    <tr>
+        <th>ID</th>
+        <th th:text="#{course.image}">Image</th>
+        <th th:text="#{course.name}">Name</th>
+        <th th:text="#{course.level}">Level</th>
+        <th th:text="#{course.price}">Price</th>
+        <th th:text="#{course.duration}">Duration</th>
+        <th th:text="#{course.actions}">Actions</th>
+    </tr>
+    <tr th:each="course : ${courses}" th:object="${course}">
+        <td th:text="*{id}"></td>
+        <td>
+            <img th:if="*{image != null}" th:src="@{/courses/image/{name}(name=*{image})}" width="70">
+        </td>
+        <td>
+            <a th:href="@{/courses/{id}(id=*{id})}" th:text="*{name}"></a>
+        </td>
+        <td th:switch="*{level}">
+            <span th:case="'BEGINNER'" th:text="#{course.BEGINNER}"></span>
+            <span th:case="'INTERMEDIATE'" th:text="#{course.INTERMEDIATE}"></span>
+            <span th:case="'ADVANCED'" th:text="#{course.ADVANCED}"></span>
+        </td>
+        <td th:text="${#numbers.formatDecimal(course.price, 0, 'WHITESPACE', 0, 'POINT')}"></td>
+        <td th:text="*{durationMonths}"></td>
+        <td>
+            <a th:href="@{/courses/delete/{id}(id=*{id})}" th:text="#{course.delete}">Delete</a>
+        </td>
+    </tr>
+</table>
 </body>
 </html>
