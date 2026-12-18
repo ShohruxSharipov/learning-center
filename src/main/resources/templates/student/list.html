@@ -3,11 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="#{student.title}">Students</title>
+    <link rel="stylesheet" th:href="@{/students.css}">
 </head>
 <body>
-<a th:href="@{/home}" th:text="#{app.home}">Home</a>
+<div class="page-wrapper">
+    <div class="top-bar">
+        <a class="nav-link" th:href="@{/home}" th:text="#{app.home}">Home</a>
+        <a class="btn btn-primary" th:href="@{/students/add}">+ Add student</a>
+    </div>
 
-<h1 th:text="#{student.title}">Students</h1>
+    <div class="card">
+        <h1 class="page-title" th:text="#{student.title}">Students</h1>
 
+        <div class="table-responsive">
+            <table class="student-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First name</th>
+                    <th>Phone</th>
+                    <th>Age</th>
+                    <th>Active</th>
+                    <th>Photo</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="student : ${students}">
+                    <td th:text="${student.id}"></td>
+                    <td th:text="${student.firstName}"></td>
+                    <td th:text="${student.phone}"></td>
+                    <td th:text="${student.age}"></td>
+                    <td th:text="${student.active}"></td>
+                    <td>
+                        <img
+                                th:if="${student.photo != null and !#strings.isEmpty(student.photo)}"
+                                th:src="@{'/upload/' + ${student.photo}}"
+                                th:alt="${student.firstName}"
+                                style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; cursor: pointer;"
+                                onclick="openPhotoModal(this.src, this.alt)"
+                        >
+                        <span th:if="${student.photo == null or #strings.isEmpty(student.photo)}">—</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/students/delete/{id}(id=${student.id})}" method="post">
+                            <button type="submit" class="btn btn-delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Photo View Modal -->
+<div id="photoModal"
+     onclick="if (event.target === this) closePhotoModal()"
+     style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 1000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #fff; border-radius: 12px; max-width: 720px; width: 100%; padding: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); text-align: center;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <strong id="photoModalTitle" style="font-size: 16px;">Student Photo</strong>
+            <button type="button"
+                    onclick="closePhotoModal()"
+                    style="border: none; background: #eee; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 15px;">
+                ✕
+            </button>
+        </div>
+
+        <img id="photoModalImg"
+             src=""
+             alt=""
+             style="max-width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px;">
+
+        <div style="margin-top: 12px;">
+            <a id="photoFullLink"
+               href=""
+               target="_blank"
+               style="text-decoration: none; font-size: 14px;">
+                Open full image in new tab ↗
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openPhotoModal(src, title) {
+        const modal = document.getElementById('photoModal');
+        const img = document.getElementById('photoModalImg');
+        const titleEl = document.getElementById('photoModalTitle');
+        const fullLink = document.getElementById('photoFullLink');
+
+        img.src = src;
+        img.alt = title || 'Student photo';
+        titleEl.textContent = title ? title + ' — Photo' : 'Student Photo';
+        fullLink.href = src;
+        modal.style.display = 'flex';
+    }
+
+    function closePhotoModal() {
+        const modal = document.getElementById('photoModal');
+        const img = document.getElementById('photoModalImg');
+        modal.style.display = 'none';
+        img.src = '';
+    }
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closePhotoModal();
+        }
+    });
+</script>
 </body>
 </html>

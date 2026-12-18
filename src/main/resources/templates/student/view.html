@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${student.firstName} + ' — Student Details'">Student Details</title>
+    <link rel="stylesheet" th:href="@{/students.css}">
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="top-bar">
+        <a class="nav-link" th:href="@{/students}">← Back to students</a>
+        <a class="nav-link" th:href="@{/home}" th:text="#{app.home}">Home</a>
+    </div>
+
+    <div class="card">
+        <h1 class="page-title" th:text="${student.firstName}">Student Name</h1>
+
+        <div style="margin-bottom: 20px;">
+            <img th:if="${student.photo != null and !#strings.isEmpty(student.photo)}"
+                 th:src="@{'/upload/' + ${student.photo}}"
+                 th:alt="${student.firstName}"
+                 style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px;">
+            <span th:if="${student.photo == null or #strings.isEmpty(student.photo)}">No photo</span>
+        </div>
+
+        <p><strong>ID:</strong> <span th:text="${student.id}"></span></p>
+        <p><strong>First name:</strong> <span th:text="${student.firstName}"></span></p>
+        <p><strong>Phone:</strong> <span th:text="${student.phone}"></span></p>
+        <p><strong>Age:</strong> <span th:text="${student.age}"></span></p>
+        <p><strong>Status:</strong> <span th:text="${student.active} ? 'Active' : 'Inactive'"></span></p>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px; align-items: center;">
+            <a class="btn btn-primary" th:href="@{/students/edit/{id}(id=${student.id})}">Edit</a>
+
+            <form th:action="@{/students/delete/{id}(id=${student.id})}"
+                  method="post"
+                  onsubmit="return confirm('Haqiqatan ham bu talabani o\'chirmoqchimisiz?');">
+                <button type="submit" class="btn btn-primary">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
