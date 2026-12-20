@@ -32,17 +32,6 @@
             font-size: 1.25rem;
             color: #333;
         }
-
-        .receipt-image {
-            width: 100%;
-            height: auto;
-            border-radius: 6px;
-            border: 1px solid #e5e7eb;
-            margin-bottom: 1.25rem;
-            display: block;
-            object-fit: cover;
-        }
-
         ul {
             list-style: none;
             padding: 0;
@@ -60,70 +49,19 @@
             border-bottom: none;
             padding-bottom: 0;
         }
-
-        .receipt-actions {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 1.25rem;
-        }
-
-        .btn {
-            flex: 1;
-            text-align: center;
-            text-decoration: none;
-            padding: 0.65rem 0.9rem;
-            border-radius: 5px;
-            font-size: 0.92rem;
-            font-weight: 500;
-            cursor: pointer;
-            box-sizing: border-box;
-            transition: background-color 0.2s, border-color 0.2s;
-        }
-
-        .btn-view {
-            background-color: #ffffff;
-            color: #2563eb;
-            border: 1px solid #2563eb;
-        }
-
-        .btn-view:hover {
-            background-color: #eff6ff;
-        }
-
-        .btn-download {
-            background-color: #2563eb;
-            color: #ffffff;
-            border: 1px solid #2563eb;
-        }
-
-        .btn-download:hover {
-            background-color: #1d4ed8;
-        }
     </style>
 </head>
 <body>
 <div class="card">
     <h1 th:text="'Tolovlar: #' + ${payment.id}"></h1>
-    <img class="receipt-image" th:src="@{/templates/payment/img/screenshot.png}" src="/templates/payment/img/screenshot.png" alt="Payment receipt">
+    <img th:src="@{/uploads/receipts/{file}(file=${payment.getReceipt()})}" alt="Payment receipt"
+         width="120">
     <ul>
         <li th:text="'Talaba: ' + ${payment.studentName}"></li>
         <li th:text="'Summa (som): ' + ${payment.amount}"></li>
         <li th:text="'Turi: ' + ${payment.type}"></li>
         <li th:text="'Sana: ' + ${payment.date}"></li>
     </ul>
-
-    <div class="receipt-actions">
-        <a class="btn btn-view"
-           th:href="@{/payments/{id}/receipt/view(id=${payment.id})}"
-           href="/payments/1/receipt/view"
-           target="_blank"
-           rel="noopener noreferrer">View</a>
-
-        <a class="btn btn-download"
-           th:href="@{/payments/{id}/receipt/download(id=${payment.id})}"
-           href="/payments/1/receipt/download"
-           download>Download Receipt</a>
-    </div>
 </div>
 </body>
 </html>

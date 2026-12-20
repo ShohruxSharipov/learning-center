@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>404</title>
+</head>
+<body>
+<h1 th:text="#{payment.not.found}"></h1>
+<strong th:text="${message}"></strong>
+<br>
+<i th:text="${path}"></i>
+<br>
+<a th:text="Back" href="/payments"></a>
+</body>
+</html>
