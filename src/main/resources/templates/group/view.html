@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Guruh</title>
+</head>
+<body>
+<a th:href="@{/home}">Bosh sahifa</a>
+
+<div th:object="${group}">
+    <h1 th:text="*{name}">G64</h1>
+
+    <img th:if="${!#strings.isEmpty(group.image)}"
+         th:src="@{/groups/image/{name}(name=${group.image})}" width="300" alt="">
+
+    <ul>
+        <li>ID: <span th:text="*{id}">1</span></li>
+        <li>Kurs: <span th:text="*{courseName}">Java Backend</span></li>
+        <li>Talabalar: <span th:text="*{capacity}">44</span> / <span th:text="*{studentCount}">13</span></li>
+    </ul>
+
+    <p><a th:href="@{/groups/{id}/join(id=*{id})}">Student Qo'shish</a></p>
+</div>
+
+<a th:href="@{/groups}">Orqaga</a>
+</body>
+</html>

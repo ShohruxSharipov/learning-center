@@ -5,9 +5,41 @@
     <title th:text="#{teacher.title}">Teachers</title>
 </head>
 <body>
-<a th:href="@{/home}" th:text="#{app.home}">Home</a>
 
 <h1 th:text="#{teacher.title}">Teachers</h1>
+
+<a th:href="@{/home}" th:text="#{app.home}">Home</a>
+<a th:href="@{/teachers/add}" th:text="#{teacher.add}">Add</a>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th th:text="#{teacher.id}">ID</th>
+        <th th:text="#{teacher.fullName}">FULL NAME</th>
+        <th th:text="#{teacher.subject}">SUBJECT</th>
+        <th th:text="#{teacher.experience}">EXPERIENCE</th>
+        <th th:text="#{teacher.photo}">PHOTO</th>
+        <th th:text="#{teacher.actions}">ACTIONS</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="teacher : ${teachers}">
+        <td th:text="${teacher.id}"></td>
+        <td th:text="${teacher.fullName}"></td>
+        <td th:text="${teacher.subject}"></td>
+        <td th:text="${teacher.experience}"></td>
+        <td>
+            <img th:if="${teacher.photo}"
+                 th:src="@{/teachers/image/{name}(name=${teacher.photo})}"
+                 width="50">
+        </td>
+        <td>
+            <a th:href="@{/teachers/{id}(id=${teacher.id})}" th:text="#{teacher.view}">View</a>
+            <a th:href="@{/teachers/delete/{id}(id=${teacher.id})}" th:text="#{teacher.delete}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
 
 </body>
 </html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Yangi guruh</title>
+    <style>
+        body { max-width: 520px; margin: 40px auto; text-align: center; font-family: sans-serif; }
+        table { margin: 0 auto 16px; }
+        td { padding: 6px 8px; vertical-align: bottom; }
+        td:first-child { text-align: right; }
+        td:last-child { text-align: left; }
+        .error { display: block; color: red; font-size: 13px; margin-bottom: 3px; }
+    </style>
+</head>
+<body>
+<p><a th:href="@{/home}">Menu</a></p>
+
+<h1>New Group</h1>
+
+<form th:action="@{/groups/add}" th:object="${group}" method="post"
+      enctype="multipart/form-data" novalidate>
+    <table>
+        <tr>
+            <td><label for="name">Name</label></td>
+            <td>
+                <span class="error" th:errors="*{name}"></span>
+                <input id="name" type="text" th:field="*{name}">
+            </td>
+        </tr>
+        <tr>
+            <td><label for="courseName">Course</label></td>
+            <td>
+                <span class="error" th:errors="*{courseName}"></span>
+                <input id="courseName" type="text" th:field="*{courseName}">
+            </td>
+        </tr>
+        <tr>
+            <td><label for="capacity">Capacity</label></td>
+            <td>
+                <span class="error" th:errors="*{capacity}"></span>
+                <input id="capacity" type="number" th:field="*{capacity}">
+            </td>
+        </tr>
+        <tr>
+            <td><label for="studentCount">Students</label></td>
+            <td>
+                <span class="error" th:errors="*{studentCount}"></span>
+                <input id="studentCount" type="number" th:field="*{studentCount}">
+            </td>
+        </tr>
+        <tr>
+            <td><label for="file">Picture you want</label></td>
+            <td><input id="file" type="file" name="file" accept="image/*,.svg"></td>
+        </tr>
+    </table>
+
+    <button type="submit">Save</button>
+</form>
+
+<p><a th:href="@{/groups}">Back</a></p>
+</body>
+</html>

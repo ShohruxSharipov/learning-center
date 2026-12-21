@@ -43,6 +43,7 @@ public class CourseController {
         return modelAndView;
     }
 
+
     @GetMapping("/add")
     public String addPage(Model model) {
         model.addAttribute("course", new Course());

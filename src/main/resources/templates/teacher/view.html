@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{teacher.view.title}">Teacher</title>
+</head>
+<body>
+
+<h1 th:text="#{teacher.view.title}">Teacher</h1>
+
+<div th:object="${teacher}">
+    <img th:if="*{photo}"
+         th:src="@{/teachers/image/{name}(name=*{photo})}" width="250">
+
+    <p th:text="#{teacher.fullName} + ': ' + *{fullName}"></p>
+    <p th:text="#{teacher.subject} + ': ' + *{subject}"></p>
+    <p th:text="#{teacher.experience} + ': ' + *{experience}"></p>
+
+    <a th:if="*{cv}" th:href="@{/teachers/cv/{name}(name=*{cv})}"
+       th:text="#{teacher.cv.download}">Download resume</a>
+</div>
+
+<br>
+<a th:href="@{/teachers}" th:text="#{app.back}">Back</a>
+
+</body>
+</html>

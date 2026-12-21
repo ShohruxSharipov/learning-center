@@ -4,54 +4,63 @@
     <title>Payments</title>
     <meta charset="UTF-8">
     <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
+        /*table {*/
+        /*    width: 100%;*/
+        /*    border-collapse: collapse;*/
+        /*    margin-top: 20px;*/
+        /*}*/
 
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: left;
-        }
+        /*th, td {*/
+        /*    border: 1px solid #ddd;*/
+        /*    padding: 10px;*/
+        /*    text-align: left;*/
+        /*}*/
 
-        th {
-            background-color: #f2f2f2;
-        }
+        /*th {*/
+        /*    background-color: #f2f2f2;*/
+        /*}*/
 
-        tr:hover {
-            background-color: #f5f5f5;
-        }
+        /*tr:hover {*/
+        /*    background-color: #f5f5f5;*/
+        /*}*/
     </style>
 </head>
 <body>
-
-<h2>Payment List</h2>
-
-<table>
+<a th:text="#{app.home}" href="home"></a>
+<h1 th:text="#{payments}"></h1>
+<a th:text="All" href="payments"></a>
+<a th:text="Cash" href="payments?type=Cash"></a>
+<a th:text="Card" href="payments?type=Card"></a>
+<br>
+<a th:text="Add" href="payments/add"></a>
+<br>
+<table border="1">
     <thead>
     <tr>
-        <th>ID</th>
-        <th>Student Name</th>
-        <th>Amount</th>
-        <th>Type</th>
-        <th>Date</th>
-        <th>Receipt</th>
+        <th th:text="#{payment.id}"></th>
+        <th th:text="#{receipt}"></th>
+        <th th:text="#{payment.student}"></th>
+        <th th:text="#{amount}"></th>
+        <th th:text="#{type}"></th>
+        <th th:text="#{date}"></th>
+        <th th:text="#{payment.actions}"></th>
     </tr>
     </thead>
 
     <tbody>
     <tr th:each="payment : ${payments}">
         <td th:text="${payment.id}"></td>
-        <td th:text="${payment.studentName}"></td>
+        <td><img th:src="@{/uploads/receipts/{file}(file=${payment.getReceipt()})}" alt="Payment receipt"
+                 width="120"></td>
+        <td><a th:text="${payment.studentName}" th:href="@{/payments/{id}(id=${payment.getId()})}"></a></td>
         <td th:text="${payment.amount}"></td>
         <td th:text="${payment.type}"></td>
         <td th:text="${payment.date}"></td>
-        <td th:text="${payment.receipt}"></td>
+        <td><a th:text="#{payment.delete}" th:href="@{/payments/delete/{id}(id=${payment.getId()})}"></a></td>
     </tr>
     </tbody>
 </table>
-
+<br>
+<h2 th:text="'Total :' + ${total}"></h2>
 </body>
 </html>
