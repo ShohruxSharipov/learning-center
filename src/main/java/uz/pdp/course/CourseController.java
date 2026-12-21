@@ -1,11 +1,14 @@
 package uz.pdp.course;
 
+import jakarta.validation.Valid;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
@@ -50,8 +53,12 @@ public class CourseController {
     }
 
     @PostMapping("/add")
-    public String add(@ModelAttribute("course") Course course,
+    public String add(@Valid @ModelAttribute("course") Course course,
+                      BindingResult result,
                       @RequestParam("file") MultipartFile file) throws IOException {
+        if (result.hasErrors()) {
+            return "course/add";
+        }
         if (!file.isEmpty()) {
             String extension = StringUtils.getFilenameExtension(file.getOriginalFilename());
             String fileName = UUID.randomUUID() + "." + extension;
