@@ -7,11 +7,9 @@
 </head>
 <body>
 <div class="page-wrapper">
-    <div class="card">
-        <h1 class="page-title">404 — Student Not Found</h1>
-        <p th:text="${errorMessage}">Student not found</p>
-        <a class="btn btn-primary" th:href="@{/students}">← Back to students</a>
-    </div>
+    <h1 th:text="${message}"></h1>
+    <h1 th:text="${path}"></h1>
+    <a href="/students">Back</a>
 </div>
 </body>
 </html>

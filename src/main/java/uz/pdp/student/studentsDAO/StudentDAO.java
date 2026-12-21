@@ -44,11 +44,11 @@ public class StudentDAO {
         return jdbcTemplate.query(sql, studentsRowMapper);
     }
 
-    public void deleleteStudentById(int id) {
+    public void deleteStudentById(int id) {
         String sql = "delete from students where id = ?";
         int update = jdbcTemplate.update(sql, id);
         if (update == 0) {
-            throw new StudentNotFoundExeption("");
+            throw new StudentNotFoundExeption("not found by given " + id + " id");
         }
     }
 
@@ -58,7 +58,7 @@ public class StudentDAO {
         try {
             query = jdbcTemplate.queryForObject(sql, studentsRowMapper, id);
         } catch (EmptyResultDataAccessException e) {
-            throw new StudentNotFoundExeption("");
+            throw new StudentNotFoundExeption("not found by given " + id + " id");
         }
         return query;
     }

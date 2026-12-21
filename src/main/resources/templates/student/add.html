@@ -4,11 +4,19 @@
     <meta charset="UTF-8">
     <title>Add Student</title>
     <link rel="stylesheet" th:href="@{/students.css}">
+    <style>
+        .error-text {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 4px;
+            display: block;
+        }
+    </style>
 </head>
 <body>
 <div class="page-wrapper page-wrapper--narrow">
     <div class="card">
-        <h1 class="page-title">Add Student</h1>
+        <h1 class="page-title" th:text="#{student.addedStudent}"></h1>
 
         <!--/*@thymesVar id="student" type="uz.pdp.student.Students"*/-->
         <form
@@ -17,35 +25,37 @@
                 th:object="${student}"
                 method="post"
                 enctype="multipart/form-data">
-
             <div class="form-group">
-                <label for="firstName">First name:</label>
-                <input id="firstName" class="form-control" type="text" th:field="*{firstName}" required>
+                <label for="firstName" th:text="#{student.firstName}">:</label>
+                <input id="firstName" class="form-control" type="text" th:field="*{firstName}">
+                <small class="error-text" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></small>
             </div>
 
             <div class="form-group">
-                <label for="phone">Phone:</label>
+                <label for="phone" th:text="#{student.phone}">:</label>
                 <input id="phone" class="form-control" type="text" th:field="*{phone}">
+                <small class="error-text" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></small>
             </div>
 
             <div class="form-group">
-                <label for="age">Age:</label>
+                <label for="age" th:text="#{student.age}">:</label>
                 <input id="age" class="form-control" type="number" th:field="*{age}">
+                <small class="error-text" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></small>
             </div>
 
             <div class="form-group checkbox-group">
                 <input id="active" class="checkbox-input" type="checkbox" th:field="*{active}">
-                <label for="active">Active</label>
+                <label for="active" th:text="#{student.active}">:</label>
             </div>
 
             <div class="form-group">
-                <label for="photo">Photo:</label>
+                <label for="photo" th:text="#{student.photo}">:</label>
                 <input id="photo" class="form-control" name="photoFile" type="file" accept="image/*">
             </div>
 
             <div class="form-actions">
-                <a class="nav-link" th:href="@{/students}">← Back to list</a>
-                <button class="btn btn-primary" type="submit">Add</button>
+                <a class="nav-link" th:href="@{/students}" th:text="#{student.back}"> </a>
+                <button class="btn btn-primary" type="submit" th:text="#{student.add}"></button>
             </div>
         </form>
     </div>

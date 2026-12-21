@@ -1,7 +1,9 @@
 package uz.pdp.student.studentController;
 
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import uz.pdp.student.Students;
@@ -56,9 +58,15 @@ public class StudentController {
 
     @PostMapping("/students")
     public String addStudent(
-            @ModelAttribute Students students,
+            @Valid
+            @ModelAttribute("student") Students students,
+            BindingResult bindingResult,
             @RequestParam(name = "photoFile") MultipartFile file
     ) throws IOException {
+        if(bindingResult.hasErrors()) {
+            System.out.println(bindingResult);
+            return "student/add";
+        }
         if (file != null && !file.isEmpty()) {
             Path path = Paths.get(uploadPhoto);
             Files.createDirectories(path);
@@ -86,7 +94,7 @@ public class StudentController {
             Path path = Paths.get(uploadPhoto).resolve(studentById.getPhoto());
             Files.deleteIfExists(path);
         }
-        studentDAO.deleleteStudentById(id);
+        studentDAO.deleteStudentById(id);
         return "redirect:/students";
     }
 

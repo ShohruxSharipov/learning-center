@@ -9,23 +9,23 @@
 <div class="page-wrapper">
     <div class="top-bar">
         <a class="nav-link" th:href="@{/home}" th:text="#{app.home}">Home</a>
-        <a class="btn btn-primary" th:href="@{/students/add}">+ Add student</a>
+        <a class="btn btn-primary" th:href="@{/students/add}" th:text="#{student.addedStudent}"></a>
     </div>
 
     <div class="card">
-        <h1 class="page-title" th:text="#{student.title}">Students</h1>
+        <h1 class="page-title" th:text="#{student.title}"></h1>
 
         <div class="table-responsive">
             <table class="student-table">
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th>First name</th>
-                    <th>Phone</th>
-                    <th>Age</th>
-                    <th>Active</th>
-                    <th>Photo</th>
-                    <th>Actions</th>
+                    <th th:text="#{student.firstName}"></th>
+                    <th th:text="#{student.phone}"></th>
+                    <th th:text="#{student.age}"></th>
+                    <th th:text="#{student.active}"></th>
+                    <th th:text="#{student.photo}"></th>
+                    <th th:text="#{student.actions}"></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -47,7 +47,7 @@
                     </td>
                     <td>
                         <form th:action="@{/students/delete/{id}(id=${student.id})}" method="post">
-                            <button type="submit" class="btn btn-delete">Delete</button>
+                            <button type="submit" class="btn btn-delete" th:text="#{student.delete}"></button>
                         </form>
                     </td>
                 </tr>
