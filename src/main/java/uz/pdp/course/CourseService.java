@@ -18,7 +18,7 @@ public class CourseService {
 
     public List<Course> findAll(String search, Double maxPrice) {
         List<Course> courses = jdbcTemplate.query(
-                "SELECT * FROM courses ",
+                "SELECT * FROM courses ORDER BY id",
                 new BeanPropertyRowMapper<>(Course.class));
 
         List<Course> result = new ArrayList<>();
@@ -45,11 +45,6 @@ public class CourseService {
         }
         return courses.get(0);
     }
-
-
-
-
-
 
     public void save(Course course) {
         jdbcTemplate.update(

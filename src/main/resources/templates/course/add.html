@@ -3,37 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="#{course.addTitle}">New course</title>
+
+    <style>
+        small {
+            display: block;
+            color: red;
+
+        }
+
+        label {
+            display: block;
+        }
+    </style>
 </head>
 <body>
 <p><a th:href="@{/home}" th:text="#{app.home}">Home</a></p>
 
 <h1 th:text="#{course.addTitle}">New course</h1>
 
-<form th:action="@{/courses/add}" th:object="${course}" method="post" enctype="multipart/form-data">
-    <p>
+<form class="form" th:action="@{/courses/add}" th:object="${course}" method="post" enctype="multipart/form-data">
+    <div>
         <label th:text="#{course.name}"></label>
-        <input th:field="*{name}" required>
-    </p>
-    <p>
+        <input th:field="*{name}">
+        <small th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+    </div>
+    <div>
         <label th:text="#{course.level}"></label>
         <select th:field="*{level}">
             <option value="BEGINNER" th:text="#{course.BEGINNER}"></option>
             <option value="INTERMEDIATE" th:text="#{course.INTERMEDIATE}"></option>
             <option value="ADVANCED" th:text="#{course.ADVANCED}"></option>
         </select>
-    </p>
-    <p>
+    </div>
+    <div>
         <label th:text="#{course.price}"></label>
-        <input type="number" th:field="*{price}" required>
-    </p>
-    <p>
+        <input type="number" th:field="*{price}">
+        <small th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></small>
+    </div>
+    <div>
         <label th:text="#{course.duration}"></label>
-        <input type="number" th:field="*{durationMonths}" required>
-    </p>
-    <p>
+        <input type="number" th:field="*{durationMonths}">
+        <small th:if="${#fields.hasErrors('durationMonths')}" th:errors="*{durationMonths}"></small>
+    </div>
+    <div>
         <label th:text="#{course.image}"></label>
         <input type="file" name="file" accept="image/*">
-    </p>
+    </div>
     <button th:text="#{course.save}">Save</button>
 </form>
 
