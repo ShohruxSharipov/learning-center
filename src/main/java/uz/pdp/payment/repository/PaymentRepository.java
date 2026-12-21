@@ -52,4 +52,17 @@ public class PaymentRepository {
         String sql = "select * from payments";
         return template.query(sql, rowmapper);
     }
+
+    public Double getTotalAmount() {
+        String sql = "select sum(amount) from payments";
+
+        return template.queryForObject(sql, (rs, rowNum) -> rs.getDouble(1));
+    }
+
+    public void delete(Integer id) {
+        System.out.println("DAO hit");
+        String sql = "delete from payments where id=?";
+
+        template.update(sql,id);
+    }
 }

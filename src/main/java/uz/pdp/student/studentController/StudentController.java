@@ -21,7 +21,7 @@ import java.util.UUID;
 
 @Controller
 public class StudentController {
-    private final String uploadPhoto = "C:/Users/parij/Desktop/modul-3/modul_4/learning-center/upload/";
+    private final String uploadPhoto = "C:/Users/user/Desktop/learning-center/src/main/java/uz/pdp/images";
     private final StudentDAO studentDAO;
 
     public StudentController(StudentDAO studentDAO) {

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Yangi guruh</title>
+    <style>
+        body {
+            max-width: 520px;
+            margin: 40px auto;
+            text-align: center;
+            font-family: sans-serif;
+        }
+        table {
+            margin: 0 auto 16px;
+        }
+        td {
+            padding: 6px 8px;
+        }
+        td:first-child {
+            text-align: right;
+        }
+        td:last-child {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<p><a th:href="@{/home}">Menu</a></p>
+
+<h1>New Group</h1>
+
+<form th:action="@{/groups/add}" method="post" enctype="multipart/form-data">
+    <table>
+        <tr>
+            <td><label for="name">Name</label></td>
+            <td><input id="name" type="text" name="name" required></td>
+        </tr>
+        <tr>
+            <td><label for="courseName">Course</label></td>
+            <td><input id="courseName" type="text" name="courseName" required></td>
+        </tr>
+        <tr>
+            <td><label for="capacity">Capacity</label></td>
+            <td><input id="capacity" type="number" name="capacity" min="1" required></td>
+        </tr>
+        <tr>
+            <td><label for="studentCount">Students</label></td>
+            <td><input id="studentCount" type="number" name="studentCount" min="0" value="0"></td>
+        </tr>
+        <tr>
+            <td><label for="file">Picture you want</label></td>
+            <td><input id="file" type="file" name="file" accept="image/*,.svg"></td>
+        </tr>
+    </table>
+
+    <button type="submit">Save</button>
+</form>
+
+<p><a th:href="@{/groups}">Back</a></p>
+</body>
+</html>

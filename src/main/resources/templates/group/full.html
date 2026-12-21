@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Guruh to'lgan</title>
+</head>
+<body>
+<a th:href="@{/home}">Bosh sahifa</a>
+
+<h1 style="color: red">Guruhda bo'sh o'rin yo'q</h1>
+<p th:text="${message}">Message</p>
+
+<a th:href="@{/groups}">Guruhlar ro'yxati</a>
+</body>
+</html>

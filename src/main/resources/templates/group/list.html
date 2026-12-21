@@ -1,13 +1,51 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="#{group.title}">Groups</title>
+    <title>Guruhlar</title>
 </head>
 <body>
-<a th:href="@{/home}" th:text="#{app.home}">Home</a>
+<a th:href="@{/home}">Bosh sahifa</a>
 
-<h1 th:text="#{group.title}">Groups</h1>
+<h1>Guruhlar</h1>
 
+<p th:if="${lastGroup != null}">
+    <i>Oxirgi ko'rilgan guruh: <b th:text="${lastGroup}">G64</b></i>
+</p>
+
+<p><a th:href="@{/groups/add}">Guruh Qo'shish</a></p>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Rasm</th>
+        <th>Nomi</th>
+        <th>Kurs</th>
+        <th>Talabalar</th>
+        <th>Bo'sh o'rin</th>
+        <th>Amallar</th>
+    </tr>
+
+    <tr th:each="group : ${groups}">
+        <td th:text="${group.id}">1</td>
+        <td>
+            <img th:if="${!#strings.isEmpty(group.image)}"
+                 th:src="@{/groups/image/{name}(name=${group.image})}" width="50" alt="">
+        </td>
+
+        <td><a th:href="@{/groups/{id}(id=${group.id})}" th:text="${group.name}">G64</a></td>
+        <td th:text="${group.courseName}">Java Backend</td>
+        <td th:text="${group.capacity + ' / ' + group.studentCount}">44 / 13</td>
+        <td>
+            <span th:if="${group.studentCount >= group.capacity}" style="color: red">To'lgan</span>
+            <span th:unless="${group.studentCount >= group.capacity}"
+                  th:text="${group.capacity - group.studentCount}">2</span>
+        </td>
+        <td>
+            <a th:href="@{/groups/{id}/join(id=${group.id})}">Student Qo'shish</a> |
+            <a th:href="@{/groups/delete/{id}(id=${group.id})}">Guruhni O'chirish</a>
+        </td>
+    </tr>
+</table>
 </body>
 </html>

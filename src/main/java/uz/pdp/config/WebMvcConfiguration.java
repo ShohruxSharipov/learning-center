@@ -94,7 +94,6 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
                 "classpath:/i18n/payment/messages"
         );
         messageSource.setDefaultEncoding("UTF-8");
-        messageSource.setFallbackToSystemLocale(false);
         return messageSource;
     }
 
@@ -123,7 +122,7 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
         source.setDriverClassName("org.postgresql.Driver");
         source.setUrl("jdbc:postgresql://localhost:5432/postgres");
         source.setUsername("postgres");
-        source.setPassword("4320");
+        source.setPassword("password");
         return source;
     }
     @Override
@@ -132,6 +131,8 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
                 .addResourceLocations("classpath:/static/");
         registry.addResourceHandler("/upload/**")
                     .addResourceLocations("file:///C:/Users/parij/Desktop/modul-3/modul_4/learning-center/upload/");
+        registry.addResourceHandler("/uploads/receipts/**")
+                .addResourceLocations("file:C:/Users/user/Desktop/learning-center/src/main/java/uz/pdp/images/");
     }
 
     @Bean

@@ -1,8 +1,9 @@
 package uz.pdp.payment.service;
 
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import uz.pdp.payment.dto.PaymentDTO;
 import uz.pdp.payment.entity.Payment;
@@ -21,7 +22,7 @@ import java.util.UUID;
 @Service
 public class PaymentService {
     private final PaymentRepository repository;
-    private final Path path = Paths.get("C:/Users/user/Desktop/learning-center/src/main/java/uz/pdp/images");
+    private final Path path = Paths.get("C:/Users/user/Desktop/learning-center/src/main/java/uz/pdp/images/");
 
     public PaymentService(PaymentRepository repository) {
         this.repository = repository;
@@ -37,7 +38,7 @@ public class PaymentService {
                 .amount(paymentDTO.getAmount())
                 .type(paymentDTO.getType())
                 .date(Date.valueOf(paymentDTO.getDate()))
-                .receipt(path.resolve(genName).toString())
+                .receipt(genName)
                 .build();
 
         repository.save(payment);
@@ -52,5 +53,27 @@ public class PaymentService {
             return repository.getByType(type);
         }
         return repository.getAll();
+    }
+
+    public Resource getReceipt(Integer id) {
+        Payment payment = repository.getById(id);
+        String receipt = payment.getReceipt();
+        FileSystemResource resource = new FileSystemResource(receipt);
+        return resource;
+    }
+
+    public Double getTotalAmount() {
+        return repository.getTotalAmount();
+    }
+
+    public void deletePayment(Integer id) throws IOException {
+        System.out.println("Service hit");
+        Payment payment = repository.getById(id);
+        try {
+            Files.delete(path.resolve(payment.getReceipt()));
+        } catch (IOException e) {
+            System.out.println("Couldn't find file");
+        }
+        repository.delete(id);
     }
 }
